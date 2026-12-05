@@ -70,6 +70,10 @@ run "cross_organization" {
   }
 
   assert {
+    condition     = zitadel_default_lockout_policy.this.max_password_attempts == 10 && zitadel_default_lockout_policy.this.max_otp_attempts == 10
+    error_message = "Ten wrong passwords or ten wrong codes lock an account."
+  }
+  assert {
     condition     = length(zitadel_email_provider_smtp.gmail) == 0
     error_message = "Without the mail's account ZITADEL has no mail provider."
   }

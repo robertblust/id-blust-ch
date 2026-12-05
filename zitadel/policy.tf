@@ -95,6 +95,20 @@ resource "zitadel_default_login_policy" "this" {
   multi_factors                 = ["MULTI_FACTOR_TYPE_U2F_WITH_VERIFICATION"]
 }
 
+# An account is locked after ten wrong passwords in a row, and after ten wrong codes of a second
+# factor, and stays locked until someone with a manager's role unlocks it in the console, under
+# Users. Nothing else stands between a stranger and the next guess: with ignore_unknown_usernames
+# on, which keeps the login from saying whether an address has an account, ZITADEL does not delay
+# a wrong password (CheckPassword in internal/command/session.go at ZITADEL v4.20.8 passes its
+# tarpit on only where that setting is off), and its own default is no limit at all. The price is
+# that anyone who knows an address can lock that account by guessing, the owner's included, which
+# is accepted: a locked account is a nuisance one person lifts, a guessed password is not. A
+# right password resets the count. The limit is the instance's, for every organization.
+resource "zitadel_default_lockout_policy" "this" {
+  max_password_attempts = 10
+  max_otp_attempts      = 10
+}
+
 # blust.ch's colors, from the design tokens of robertblust/design: the ground, the ink, the link
 # color as the primary and the warning color, for the light theme and the dark one, which the
 # reader's system chooses between as it does on blust.ch. The mark is blust.ch's favicon, as the
