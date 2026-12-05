@@ -37,12 +37,12 @@ variable "open_sign_up" {
 # with their address, and Google, Microsoft and GitHub open an account for a person who has none
 # (google.tf, microsoft.tf, github.tf). Either way the login asks every account whose address is not
 # verified for the code it mails there before the account is used, since ../infra runs it with
-# EMAIL_VERIFICATION=true (checkEmailVerification in apps/login/src/lib/verify-helper.ts at ZITADEL
-# v4.19.5).
+# EMAIL_VERIFICATION=true (checkEmailVerification in apps/login/src/lib/server/verify-helper.ts at
+# ZITADEL v4.20.8).
 #
 # ZITADEL cannot allow passkeys and forbid passwords, since login v2 lets a passkey sign in only
-# where local sign-in, which is passwords too, is on (apps/login/src/lib/server/loginname.ts at
-# ZITADEL v4.19.5), so the setting allows both. With open_sign_up off the owner keeps the accounts
+# where local sign-in, which is passwords too, is on (apps/login/src/lib/actions/loginname.ts at
+# ZITADEL v4.20.8), so the setting allows both. With open_sign_up off the owner keeps the accounts
 # passwordless: ZITADEL cannot remove a password, so an account that once had one has it replaced
 # by a random one nobody keeps, and with no password to reset, the login's reset link stays
 # hidden. With it on, the registration form lets a person choose a passkey or a password, and the
@@ -50,10 +50,11 @@ variable "open_sign_up" {
 # the verified address.
 #
 # Login v2 asks for any second factor a user holds after every sign-in but a passkey's, Google's
-# included, whatever the settings force (checkMFAFactors in apps/login/src/lib/server/idp.ts at
-# ZITADEL v4.19.5). With open_sign_up off, no second factor can be added, neither an authenticator
-# app nor a security key, since one added once would stand in front of Google for good and no
-# password needs it. With it on, a password sign-in needs one, force_mfa with force_mfa_local_only,
+# included, whatever the settings force (checkMFAFactors in apps/login/src/lib/server/mfa-helper.ts
+# at ZITADEL v4.20.8). With open_sign_up off, no second factor can be added, neither an
+# authenticator app nor a security key, since one added once would stand in front of Google for
+# good and no password needs it. With it on, a password sign-in needs one, force_mfa with
+# force_mfa_local_only,
 # and Google, Microsoft, GitHub and a passkey do not: the factor is an authenticator app or a
 # security key, never a code by mail or text message, since the mailbox is already the reset channel
 # and a code there adds nothing against a stolen mailbox, and its setup cannot be put off. A person

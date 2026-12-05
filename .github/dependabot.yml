@@ -1,8 +1,10 @@
-# Two ecosystems, one rule: a bump is gated by the real check. A provider bump is a pull request
+# Three ecosystems, one rule: a bump is gated by the real check. A provider bump is a pull request
 # that CI plans, so its effect on the live service is visible before it merges.
 #
-# What Dependabot cannot see moves by hand: ZITADEL's release is an image tag inside a Terraform
-# variable, and the API and its login move together, in one pull request that names the release.
+# ZITADEL's release is watched too, because a release nobody watches falls behind its security
+# fixes without a sound. Dependabot does not read an image tag inside Terraform, so the release is
+# the tag of login/Dockerfile's FROM line, which infra/ reads for the API and its login alike:
+# the two move together, in one pull request.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
@@ -30,3 +32,21 @@ updates:
     directory: "/zitadel"
     schedule:
       interval: "weekly"
+
+  # ZITADEL's release, in login/Dockerfile. Daily, since everyone signs in through it and its
+  # patch releases are mostly security fixes; CI builds the login at the new release and plans
+  # the rollout on the pull request, and the merge deploys it.
+  - package-ecosystem: "docker"
+    directory: "/login"
+    schedule:
+      interval: "daily"
+
+  # The link check's base image. Its tag names Node's major, which moves with a decision and not
+  # with Dependabot; a fix within the major comes with the next build.
+  - package-ecosystem: "docker"
+    directory: "/link-check"
+    schedule:
+      interval: "weekly"
+    ignore:
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]

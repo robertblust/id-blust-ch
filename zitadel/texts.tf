@@ -9,7 +9,7 @@
 # that the reader is Sie, so the chat widget's «Melden Sie sich mit /login an» leads to a login
 # that says «Melde dich an». The login lays the texts in texts/ over its own, which say Sie, so
 # login-de.json gives a du form for every one of ZITADEL's German strings that addresses the
-# reader (apps/login/locales/de.json at ZITADEL v4.19.5), the pages this instance never shows
+# reader (apps/login/locales/de.json at ZITADEL v4.20.8), the pages this instance never shows
 # included, so no page mixes the two; a release that adds such a string shows it in Sie until it
 # is added here. login-en.json changes only the title and the login-name page.
 resource "zitadel_default_hosted_login_translation" "en" {
