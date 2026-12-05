@@ -3,7 +3,7 @@
 # does not read an image tag inside Terraform.
 variable "zitadel_version" {
   type    = string
-  default = "v4.19.5"
+  default = "v4.20.8"
 }
 
 # The owner's login name, an email address, which ZITADEL's first start makes the instance's
