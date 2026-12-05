@@ -24,10 +24,19 @@
     }
   },
   "error": {
+    "authenticatorNotAllowed": "Diese Anmeldemethode ist für deine Organisation nicht zulässig.",
     "couldNotClearSession": "Die Sitzung konnte nicht beendet werden. Bitte versuche es erneut.",
     "failedLoading": "Die Daten konnten nicht geladen werden. Bitte versuche es erneut.",
     "noDeviceRequest": " Es wurde keine Geräteanfrage gefunden. Bitte prüfe die URL.",
+    "secondFactorRequired": "Bestätige zuerst deine Identität mit deinem zweiten Faktor, um eine neue Anmeldemethode einzurichten.",
     "sessionExpired": "Deine Sitzung ist abgelaufen oder verlangt eine neue Anmeldung. Bitte melde dich erneut an.",
+    "sessionResolution": {
+      "cookieInvalid": "Deine Browsersitzung ist nicht mehr gültig. Bitte starte die Anmeldung erneut.",
+      "cookieMissing": "Es wurde keine Browsersitzung gefunden, und ohne sie geht die Anmeldung nicht weiter. Bitte starte die Anmeldung erneut.",
+      "entryNotFound": "Die Sitzung für dieses Konto ist nicht mehr verfügbar. Bitte melde dich erneut an.",
+      "lookupFailed": "Wir konnten deine Sitzung nicht prüfen. Bitte versuche es erneut.",
+      "sessionNotFound": "Diese Sitzung wurde beendet oder ist abgelaufen. Bitte melde dich erneut an."
+    },
     "unknownContext": "Der Kontext des Benutzers konnte nicht ermittelt werden. Gib zuerst deinen Benutzernamen ein oder gib einen loginName als Suchparameter an."
   },
   "idp": {
@@ -83,8 +92,15 @@
     }
   },
   "otp": {
+    "errors": {
+      "couldNotGetSession": "Deine Sitzung konnte nicht geladen werden. Bitte melde dich erneut an.",
+      "emailNotVerified": "Bestätige deine E-Mail-Adresse, bevor du Codes per E-Mail einrichtest.",
+      "phoneNotVerified": "Bestätige deine Telefonnummer, bevor du Codes per SMS einrichtest."
+    },
     "set": {
+      "emailAddDescription": "Verwende als zweiten Faktor einen Code, der an deine bestätigte E-Mail-Adresse gesendet wird.",
       "emailDescription": "Gib deine E-Mail-Adresse ein, um einen Code per E-Mail zu erhalten.",
+      "smsAddDescription": "Verwende als zweiten Faktor einen Code, der an deine bestätigte Telefonnummer gesendet wird.",
       "smsDescription": "Gib deine Telefonnummer ein, um einen Code per SMS zu erhalten.",
       "totpDescription": "Scanne den QR-Code mit deiner Authentifizierungs-App.",
       "totpRegisterDescription": "Scanne den QR-Code oder öffne die URL von Hand."
@@ -118,6 +134,7 @@
       "accountLockedContactAdmin": " Wende dich an den Administrator, um dein Konto zu entsperren.",
       "codeOrVerificationRequired": "Du musst einen Code angeben oder dich gültig verifizieren.",
       "failedToAuthenticate": "Die Anmeldung ist fehlgeschlagen. Du hast {failedAttempts} von {maxPasswordAttempts} Passwortversuchen.{lockoutMessage}",
+      "localAuthenticationNotAllowed": "Die lokale Anmeldung ist nicht zulässig. Wende dich für weitere Informationen an den Administrator.",
       "passwordResetNotAllowed": "Das Zurücksetzen des Passworts ist nicht zulässig. Wende dich für weitere Informationen an den Administrator.",
       "passwordVerificationTooOld": "Die Passwortprüfung ist zu alt. Bitte bestätige dein Passwort erneut."
     },
@@ -140,6 +157,9 @@
     "description": "Erstelle dein Konto.",
     "disabled": {
       "description": "Die Registrierung ist deaktiviert. Bitte wende dich an den Administrator."
+    },
+    "errors": {
+      "sessionMismatch": "Die Registrierung wurde in einem anderen Browser gestartet. Bitte melde dich erneut bei deinem Anbieter an."
     },
     "missingdata": {
       "description": "Einige Angaben fehlen. Bitte prüfe deine Eingaben."
