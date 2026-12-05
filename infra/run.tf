@@ -70,7 +70,7 @@ resource "google_cloud_run_v2_service" "zitadel" {
       }
     }
     containers {
-      image = "ghcr.io/zitadel/zitadel:${var.zitadel_version}"
+      image = "ghcr.io/zitadel/zitadel:${local.zitadel_version}"
       args  = ["start-from-init", "--masterkeyFromEnv", "--tlsMode", "external"]
       ports {
         name           = "h2c"
@@ -124,8 +124,13 @@ resource "google_cloud_run_v2_service" "zitadel" {
 # which infra.yml builds and pushes to the GitHub Container Registry before this root applies.
 # The tag names the release and the Dockerfile's hash, so a change to either deploys a new
 # revision, and a tag once pushed always means the same build.
+#
+# ZITADEL's release is the tag of that Dockerfile's FROM line, the same for the API and its login,
+# which ZITADEL releases together and tests only together. It is named there and nowhere else,
+# because a Dockerfile is what Dependabot reads and a Terraform variable is not.
 locals {
-  login_image = "ghcr.io/robertblust/id-blust-ch-login:${var.zitadel_version}-${substr(filesha256("${path.module}/../login/Dockerfile"), 0, 12)}"
+  zitadel_version = regex("(?m)^FROM ghcr\\.io/zitadel/zitadel-login:(\\S+)", file("${path.module}/../login/Dockerfile"))[0]
+  login_image     = "ghcr.io/robertblust/id-blust-ch-login:${local.zitadel_version}-${substr(filesha256("${path.module}/../login/Dockerfile"), 0, 12)}"
 }
 
 resource "google_cloud_run_v2_service" "login" {
