@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   login:
-    # The login's image, ../login/Dockerfile on ZITADEL's login at the release variables.tf names,
+    # The login's image, ../login/Dockerfile on ZITADEL's login at the release its FROM line names,
     # built on every run, so a pull request shows whether the row it changes is still where the
     # release has it, and pushed on main before Terraform deploys it, under the tag run.tf names.
     # A tag already in the registry is left as it is, so one tag is one build.
@@ -25,11 +25,10 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
-          VERSION=$(sed -n '/^variable "zitadel_version"/,/^}/s/^ *default *= *"\(.*\)"$/\1/p' infra/variables.tf)
-          test -n "$VERSION"
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          VERSION=$(sed -n 's|^FROM ghcr\.io/zitadel/zitadel-login:||p' login/Dockerfile)
+          echo "$VERSION" | grep -qx 'v[0-9][0-9.]*'
           echo "IMAGE=ghcr.io/robertblust/id-blust-ch-login:$VERSION-$(sha256sum login/Dockerfile | cut -c1-12)" >> "$GITHUB_ENV"
-      - run: docker build --build-arg "ZITADEL_VERSION=$VERSION" -t "$IMAGE" login
+      - run: docker build -t "$IMAGE" login
       - if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -9,7 +9,7 @@
 # as verified. ZITADEL takes the address from Microsoft Graph's mail, falling back to the user
 # principal name, and Microsoft says nothing of whether the address is verified, so ZITADEL has
 # only a switch that calls every address verified or none
-# (internal/idp/providers/azuread/azuread.go at ZITADEL v4.19.5, WithEmailVerified). With the
+# (internal/idp/providers/azuread/azuread.go at ZITADEL v4.20.8, WithEmailVerified). With the
 # common tenant it also returns before it keeps Microsoft's ID token (FetchUser in
 # internal/idp/providers/azuread/session.go at the same release), so the token's xms_edov claim,
 # which would say whether the address is verified, never arrives. The administrator of any
@@ -34,11 +34,11 @@
 # Linking is allowed, so a link the link check refuses is made one of two ways. An invited person
 # makes it themselves: login v2 links a provider only from a session that proved who the user
 # is, and the invitation's code proves it for a user who holds no way in yet
-# (resolveUserIdFromSession in apps/login/src/lib/server/idp-intent.ts at ZITADEL v4.19.5), so
+# (resolveUserIdFromSession in apps/login/src/lib/actions/idp-intent.ts at ZITADEL v4.20.8), so
 # they choose Microsoft where the login asks how they will sign in. A person who already signs in
 # with Google or a passkey cannot: the login offers a link only after a code it mails, and it
 # mails one only to a user with no way in (verify.ts and
-# apps/login/src/app/(login)/authenticator/set/page.tsx at ZITADEL v4.19.5), so for them it
+# apps/login/src/app/(login)/authenticator/set/page.tsx at ZITADEL v4.20.8), so for them it
 # answers "User is already verified!". The owner makes that link instead, with link-idp.py, from
 # the external id ZITADEL kept of the person's one attempt with Microsoft, as the README's step 26
 # says. Microsoft does not update the user: the account keeps the name and address it was made
