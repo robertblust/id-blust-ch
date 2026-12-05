@@ -1,10 +1,10 @@
 # Three ecosystems, one rule: a bump is gated by the real check. A provider bump is a pull request
 # that CI plans, so its effect on the live service is visible before it merges.
 #
-# ZITADEL's release is watched too. It was an image tag inside a Terraform variable, which
-# Dependabot does not read, and on Dec 5, 2026 it stood at a release with known flaws and nothing
-# said so. It is now the tag of login/Dockerfile's FROM line, which infra/ reads for the API and
-# its login alike, so the two still move together, in one pull request.
+# ZITADEL's release is watched too, because a release nobody watches falls behind its security
+# fixes without a sound. Dependabot does not read an image tag inside Terraform, so the release is
+# the tag of login/Dockerfile's FROM line, which infra/ reads for the API and its login alike:
+# the two move together, in one pull request.
 version: 2
 updates:
   - package-ecosystem: "github-actions"

@@ -5,7 +5,7 @@
 # provider never creates it on its own.
 #
 # ZITADEL calls every address it takes from GitHub verified without asking GitHub: IsEmailVerified
-# returns true (internal/idp/providers/github/github.go at ZITADEL v4.19.5), and this resource has
+# returns true (internal/idp/providers/github/github.go at ZITADEL v4.20.8), and this resource has
 # no switch to say otherwise. The address is the profile's public email, or, where that is empty,
 # the one that is both primary and verified in the account's list, which the scope user:email lets
 # ZITADEL read (internal/idp/providers/github/session.go at the same release). So the link check

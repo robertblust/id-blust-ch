@@ -166,8 +166,8 @@ resource "google_cloud_run_v2_service" "login" {
       # Every account verifies its address before it is used: after any sign-in, with a password, a
       # passkey, Google, Microsoft or GitHub, the login asks an account whose address is not
       # verified for the code it mails there, which checkEmailVerification in the login's
-      # apps/login/src/lib/verify-helper.ts does at v4.19.5. Invited accounts are made with their
-      # address verified, so they are never asked.
+      # apps/login/src/lib/server/verify-helper.ts does at v4.20.8. Invited accounts are made with
+      # their address verified, so they are never asked.
       env {
         name  = "EMAIL_VERIFICATION"
         value = "true"

@@ -7,7 +7,7 @@
 #
 # ZITADEL links no Google account by address itself: login v2 would link into whatever account
 # holds the address, whether or not that account ever verified it (handleAutoLinking in
-# apps/login/src/lib/server/idp-intent.ts at ZITADEL v4.19.5), and once anyone may open an
+# apps/login/src/lib/actions/idp-intent.ts at ZITADEL v4.20.8), and once anyone may open an
 # account that is a takeover, as link-check.tf says. So auto-linking is off, and the link check
 # links a Google sign-in to the one account holding its address only when Google says the
 # address is verified and that account's address is verified too. Linking is allowed, since

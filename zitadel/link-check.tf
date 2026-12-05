@@ -1,7 +1,7 @@
 # The link check, which makes every link by address on this instance, and why ZITADEL makes none.
 # Login v2's own link by address searches for the user by the address alone and never asks whether
 # that user's address was ever verified (handleAutoLinking in
-# apps/login/src/lib/server/idp-intent.ts at ZITADEL v4.19.5, which searches with listUsers by
+# apps/login/src/lib/actions/idp-intent.ts at ZITADEL v4.20.8, which searches with listUsers by
 # email). Once anyone may open an account, that is a takeover in advance: a stranger opens an
 # account on someone else's address and never enters its code, the real owner of the address later
 # signs in with Google, login v2 links Google into the stranger's account, the real owner enters the
@@ -21,7 +21,7 @@
 # (POST /v2/users/{userId}/links) and puts the account's id in the answer's userId, so the login
 # signs the person in as an existing user (handleUserExists in the same file), and ZITADEL accepts
 # that session only because the link now exists (CheckIntent in internal/command/session.go at
-# ZITADEL v4.19.5 checks for an active link when the intent names no user). Otherwise it links
+# ZITADEL v4.20.8 checks for an active link when the intent names no user). Otherwise it links
 # nothing, and the person gets an account of their own, while open_sign_up is on, or the login's
 # account-not-found page, or the login's error where ZITADEL refuses the address a second time;
 # the owner sorts these out, and links the rest with link-idp.py, as the README's step 26 says.
