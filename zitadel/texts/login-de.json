@@ -102,13 +102,13 @@
       "emailDescription": "Gib deine E-Mail-Adresse ein, um einen Code per E-Mail zu erhalten.",
       "smsAddDescription": "Verwende als zweiten Faktor einen Code, der an deine bestätigte Telefonnummer gesendet wird.",
       "smsDescription": "Gib deine Telefonnummer ein, um einen Code per SMS zu erhalten.",
-      "totpDescription": "Scanne den QR-Code mit deiner Authentifizierungs-App.",
+      "totpDescription": "Scanne den QR-Code mit deiner Authenticator-App.",
       "totpRegisterDescription": "Scanne den QR-Code oder öffne die URL von Hand."
     },
     "verify": {
       "emailDescription": "Gib den Code ein, den du per E-Mail erhalten hast.",
       "smsDescription": "Gib den Code ein, den du per SMS erhalten hast.",
-      "totpDescription": "Gib den Code aus deiner Authentifizierungs-App ein."
+      "totpDescription": "Gib den Code aus deiner Authenticator-App ein."
     }
   },
   "passkey": {
