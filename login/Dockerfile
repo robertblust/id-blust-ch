@@ -8,7 +8,7 @@
 # keeps its phone width at every size and ends where the card ends. The row's classes are in the
 # server-rendered layout once, and the build fails unless it finds them exactly once and changes
 # them, so a release that moves them stops the build rather than shipping the row unchanged.
-FROM ghcr.io/zitadel/zitadel-login:v4.21.0
+FROM ghcr.io/zitadel/zitadel-login:v4.22.0
 LABEL org.opencontainers.image.source=https://github.com/robertblust/id-blust-ch
 RUN set -eu; \
   row='justify-end space-x-4 px-4 py-4 md:max-w-full md:px-8"'; \
