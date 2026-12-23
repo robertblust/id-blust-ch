@@ -23,7 +23,7 @@ variable "role_per_site" {
 locals {
   models = {
     "sonnet-5-5" = "Sonnet 5.5"
-    "opus"       = "Opus 5.5"
+    "opus"       = "Opus 5.6"
     "fable"      = "Fable 5.2"
     "haiku"      = "Haiku 5.5"
   }
